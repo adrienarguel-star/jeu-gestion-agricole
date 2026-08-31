@@ -1,0 +1,31 @@
+{
+  "id": "test--test-3--001",
+  "filiere": "test",
+  "moment": "test-3",
+  "titre": "Scénario factice 3",
+  "contexte": "Troisième et dernier scénario de test, avec trois choix cette fois, pour vérifier que le moteur gère aussi bien 3 options que 2.",
+  "choix": [
+    {
+      "id": "a",
+      "texte": "Choix A — tout miser sur le capital",
+      "effets": { "tresorerie": -50, "capital": 15, "temps": -10 },
+      "consequence": "Vous avez sacrifié la trésorerie pour préserver le capital."
+    },
+    {
+      "id": "b",
+      "texte": "Choix B — l'entre-deux",
+      "effets": { "tresorerie": 10, "capital": 0, "temps": -5 },
+      "consequence": "Un choix équilibré, sans grand effet dans un sens ou dans l'autre."
+    },
+    {
+      "id": "c",
+      "texte": "Choix C — tout miser sur la trésorerie",
+      "effets": { "tresorerie": 60, "capital": -25, "temps": -15 },
+      "consequence": "La trésorerie fait un bond, mais le capital et le temps encaissent le coup."
+    }
+  ],
+  "mot_de_l_agri": "Dernier texte factice de ce lot de test — pas un vrai conseil agricole.",
+  "auteur": { "prenom": "Test", "ferme": "Scénario factice", "region": "—" },
+  "date_ajout": "2026-08-31",
+  "vecu": false
+}

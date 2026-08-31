@@ -249,3 +249,17 @@ Aucun de ces points ne bloque le Lot 0 ni le Lot 1.
 Squelette PWA créé dans un dépôt dédié (`jeu-gestion-agricole`), distinct de `guidage-champs` (déjà occupé par l'app de guidage GPS de l'exploitation). Contenu : `index.html` (page vide, aucune logique de jeu), `manifest.json`, `sw.js` (cache hors-ligne, stratégie cache-first pour garantir la jouabilité en mode avion), icônes placeholder, et l'arborescence complète (`moteur/`, `ui/`, `donnees/filieres`, `donnees/scenarios/ovin-lait`, `donnees/aleas`, `editeur/`) avec des `.gitkeep` en attendant leur contenu aux lots suivants.
 
 Hébergement GitHub Pages : à activer manuellement dans Settings → Pages du dépôt (source : branche par défaut, dossier racine `/`) — non automatisable depuis cette session.
+
+**Validé sur téléphone par Adrien** : page accessible en ligne, installable, se rouvre correctement en mode avion.
+
+### Lot 1 — fait
+
+Moteur de jeu : `moteur/partie.js` (enchaînement des tours, application des choix) et `moteur/jauges.js` (application des effets avec bornage — la trésorerie n'est jamais bornée, elle peut passer en négatif comme prévu au §4). Côté UI : `ui/ecran-decision.js`, `ui/ecran-consequence.js`, et `ui/app.js` qui orchestre le tout (chargement des JSON par `fetch`, affichage des jauges, enchaînement).
+
+Aucun chiffre agricole n'a été inventé : les 3 scénarios de test vivent dans `donnees/scenarios/test/` (et non dans `donnees/scenarios/ovin-lait/`, réservé aux vraies situations du Lot 4), avec `vecu: false` et un bandeau « scénario factice » visible côté joueur. La filière `test` (`donnees/filieres/test.json`) sert uniquement à faire tourner la mécanique — chiffres arbitraires assumés, sans rapport avec l'ovin lait réel.
+
+Volontairement hors scope de ce lot, conformément au découpage du §7 : pas de tirage d'aléas (`moteur/aleas.js` reste à écrire), pas de vrai écran de bilan (`moteur/bilan.js` reste à écrire) — juste un état de fin de campagne minimal listant les jauges finales. Les deux arrivent au Lot 2, avec la validation des fichiers JSON.
+
+Testé de bout en bout avec Playwright (headless Chromium) : campagne complète sur 3 tours (dont un à 3 choix), jauges qui évoluent et se bornent correctement, rejouabilité, et fonctionnement hors-ligne confirmé après mise à jour du service worker (`CACHE_NAME` passé en `v2` pour invalider l'ancien cache du Lot 0).
+
+*Fini quand* : on peut jouer une campagne de test entière de bout en bout — validé.

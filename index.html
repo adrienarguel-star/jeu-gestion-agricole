@@ -18,13 +18,11 @@
   <div class="wrap">
     <header>
       <h1>Jeu de gestion agricole</h1>
-      <p>Squelette — Lot 0. Rien n'est encore jouable.</p>
+      <p>Lot 1 — moteur en test, avec des scénarios factices.</p>
     </header>
-    <main class="panel">
-      <p>Cette page confirme que l'application s'installe et fonctionne hors connexion.</p>
-      <p class="dim">Le moteur de jeu, les scénarios et le bilan de campagne arrivent aux lots suivants (voir <code>PLAN.md</code>).</p>
-      <p class="status" id="etat-reseau"></p>
-    </main>
+    <div class="jauges" id="jauges"></div>
+    <main class="panel" id="ecran"></main>
+    <p class="status" id="etat-reseau"></p>
   </div>
   <script>
     if ('serviceWorker' in navigator) {
@@ -40,5 +38,6 @@
     window.addEventListener('offline', majEtatReseau);
     majEtatReseau();
   </script>
+  <script type="module" src="./ui/app.js"></script>
 </body>
 </html>

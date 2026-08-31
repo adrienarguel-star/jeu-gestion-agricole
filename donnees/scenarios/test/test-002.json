@@ -1,0 +1,25 @@
+{
+  "id": "test--test-2--001",
+  "filiere": "test",
+  "moment": "test-2",
+  "titre": "Scénario factice 2",
+  "contexte": "Deuxième scénario de test. Toujours des chiffres arbitraires, uniquement pour vérifier que les jauges s'enchaînent correctement d'un tour à l'autre.",
+  "choix": [
+    {
+      "id": "a",
+      "texte": "Choix A — lever le pied",
+      "effets": { "tresorerie": -15, "capital": -5, "temps": 20 },
+      "consequence": "Vous avez soufflé un peu : le temps remonte, mais ça coûte un peu de trésorerie et de capital."
+    },
+    {
+      "id": "b",
+      "texte": "Choix B — pousser",
+      "effets": { "tresorerie": 25, "capital": -10, "temps": -25 },
+      "consequence": "Vous avez tout accéléré : gain financier immédiat, mais le temps et le capital trinquent."
+    }
+  ],
+  "mot_de_l_agri": "Encore un texte factice — la vraie signature d'un agriculteur arrivera avec le contenu du Lot 4.",
+  "auteur": { "prenom": "Test", "ferme": "Scénario factice", "region": "—" },
+  "date_ajout": "2026-08-31",
+  "vecu": false
+}
