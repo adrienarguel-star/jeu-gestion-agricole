@@ -1,4 +1,4 @@
-var CACHE_NAME = 'jeu-gestion-agricole-v3';
+var CACHE_NAME = 'jeu-gestion-agricole-v4';
 var APP_SHELL = [
   './',
   './index.html',
@@ -19,7 +19,10 @@ var APP_SHELL = [
   './donnees/scenarios/test/test-002.json',
   './donnees/scenarios/test/test-003.json',
   './donnees/scenarios/test/test-004.json',
+  './donnees/scenarios/test/test-005.json',
   './donnees/aleas/test.json',
+  './editeur/index.html',
+  './editeur/editeur.js',
   './icon-32.png',
   './icon-180.png',
   './icon-192.png',

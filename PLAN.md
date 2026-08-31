@@ -276,3 +276,17 @@ Changements de structure par rapport au Lot 1 :
 **Limite assumée sur le critère « ajouter un scénario dans un dossier suffit »** : sans serveur ni étape de build, une page statique ne peut pas lister le contenu d'un dossier. Chaque filière a donc un `donnees/scenarios/<filiere>/index.json` qui énumère les fichiers du corpus. Ajouter un scénario, c'est donc déposer le fichier **et** ajouter son nom dans cet index — jamais toucher au code. Testé concrètement : ajout de `test-005.json` (moment `test-2`) + une ligne dans `index.json`, sans redémarrer ni modifier quoi que ce soit d'autre, et il apparaît dans le tirage dès la partie suivante.
 
 Testé en Playwright (headless) : plusieurs campagnes de suite pour vérifier le tirage aléatoire du corpus et des aléas, bilan affiché à chaque fin de campagne, ajout de contenu à chaud vérifié, gestion d'erreur de données vérifiée, et fonctionnement hors-ligne toujours confirmé après mise à jour du service worker (`CACHE_NAME` passé en `v3`).
+
+### Lot 3 — fait
+
+Éditeur de scénarios (`editeur/index.html` + `editeur/editeur.js`) : un formulaire — filière (préremplie à `ovin-lait`), moment (avec suggestions des moments cités au §5, encore non tranchés), titre, contexte, case « vécu », 2 à 4 choix (texte, trois effets chiffrés, conséquence), mot de l'agri, signature. L'identifiant du scénario est généré automatiquement (jamais saisi), et la date d'ajout aussi.
+
+Réutilise `moteur/validation.js` du Lot 2 tel quel pour valider avant export — mêmes messages d'erreur lisibles que dans le jeu, testé en soumettant volontairement un choix sans texte. Les champs statiques obligatoires sont en plus bloqués par la validation native du navigateur (`required`).
+
+Export en fichier `.json` téléchargeable, nommé d'après l'identifiant généré. Un message de confirmation rappelle explicitement les deux étapes manuelles restantes (déposer le fichier dans `donnees/scenarios/<filiere>/`, ajouter son nom dans `index.json`) — Claude Code ne peut pas automatiser ça sans serveur ni accès au dépôt depuis le téléphone, donc c'est resté une instruction claire plutôt qu'une fonctionnalité à moitié faite.
+
+Brouillon sauvegardé automatiquement dans `localStorage` à chaque frappe, restauré au rechargement avec un bandeau « brouillon retrouvé » — pour ne pas perdre un scénario à moitié écrit si l'onglet se ferme sur un téléphone.
+
+Testé en Playwright, viewport téléphone (390×844) : aucune accolade visible à l'écran avant export (vérifié sur le texte affiché), saisie complète → export → fichier `.json` valide avec les bonnes clés, confirmation affichée, formulaire réinitialisé ; validation d'un choix incomplet → message lisible ; brouillon qui survit à un rechargement de page ; page également fonctionnelle hors-ligne (`CACHE_NAME` passé en `v4`).
+
+*Fini quand* : Adrien saisit un scénario complet depuis son téléphone sans jamais voir d'accolade — à confirmer par vous sur votre téléphone, mais validé côté test automatisé.

@@ -18,6 +18,7 @@ body {
 header { padding: 6px 2px 12px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
 header h1 { font-size: 18px; font-weight: 600; margin: 0 0 2px; }
 header p { font-size: 13px; color: var(--dim); margin: 0; }
+header p a { color: var(--amber); }
 .panel {
   background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
   padding: 16px; font-size: 14px; line-height: 1.5;
@@ -76,3 +77,56 @@ header p { font-size: 13px; color: var(--dim); margin: 0; }
 .historique li { font-size: 13px; color: var(--dim); }
 
 .erreur h2 { color: var(--red); font-size: 16px; margin-top: 0; }
+
+/* Éditeur de scénarios */
+.notice {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 12px; margin-bottom: 12px; font-size: 13px;
+}
+.notice-ok { border-color: var(--green); }
+.notice-erreur { border-color: var(--red); color: var(--red); }
+.notice button { margin-top: 6px; }
+
+.panel h2 { font-size: 14px; margin: 18px 0 4px; padding-top: 10px; border-top: 1px solid var(--line); }
+.panel h2:first-of-type { border-top: none; padding-top: 0; }
+
+.champ { margin-bottom: 12px; display: flex; flex-direction: column; gap: 4px; }
+.champ label:not(.case) { font-size: 12px; color: var(--dim); }
+.champ input[type="text"], .champ textarea, .ch-texte, .ch-consequence {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; color: var(--text); font-size: 14px; font-family: inherit;
+}
+.champ input[type="text"]:focus, .champ textarea:focus { outline: 2px solid var(--amber); }
+.champ .case { flex-direction: row; align-items: center; gap: 8px; font-size: 14px; color: var(--text); }
+.aide { font-size: 11px; color: var(--dim); margin: 0; }
+
+.choix-bloc {
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin-bottom: 10px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.choix-bloc legend { font-size: 13px; font-weight: 600; padding: 0 4px; }
+.choix-bloc label { font-size: 12px; color: var(--dim); display: flex; flex-direction: column; gap: 4px; }
+.effets-ligne { display: flex; gap: 8px; }
+.effets-ligne label { flex: 1; }
+.effets-ligne input { width: 100%; }
+.retirer-choix {
+  background: transparent; border: 1px solid var(--red); color: var(--red);
+  border-radius: 8px; padding: 6px 10px; font-size: 12px; align-self: flex-start;
+}
+
+#ajouter-choix {
+  background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 12px; font-size: 13px; margin-bottom: 16px;
+}
+#ajouter-choix:disabled { opacity: 0.4; }
+
+.exporter {
+  background: var(--green); color: #16220A; border: none; border-radius: 10px;
+  padding: 14px; font-size: 15px; font-weight: 700; width: 100%; margin-top: 8px;
+}
+
+#apercu-detail, details { margin-top: 14px; font-size: 12px; color: var(--dim); }
+#apercu-json {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px; font-size: 11px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+}
