@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Jeu de gestion agricole</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#14171A">
+<link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gestion agri">
+<link rel="stylesheet" href="./ui/styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Jeu de gestion agricole</h1>
+      <p>Squelette — Lot 0. Rien n'est encore jouable.</p>
+    </header>
+    <main class="panel">
+      <p>Cette page confirme que l'application s'installe et fonctionne hors connexion.</p>
+      <p class="dim">Le moteur de jeu, les scénarios et le bilan de campagne arrivent aux lots suivants (voir <code>PLAN.md</code>).</p>
+      <p class="status" id="etat-reseau"></p>
+    </main>
+  </div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+    function majEtatReseau() {
+      var el = document.getElementById('etat-reseau');
+      el.textContent = navigator.onLine ? 'En ligne' : 'Hors ligne — la page reste utilisable.';
+    }
+    window.addEventListener('online', majEtatReseau);
+    window.addEventListener('offline', majEtatReseau);
+    majEtatReseau();
+  </script>
+</body>
+</html>
