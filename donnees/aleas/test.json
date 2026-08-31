@@ -1,0 +1,24 @@
+[
+  {
+    "id": "test-alea-001",
+    "filiere": "test",
+    "moments": ["test-1", "test-2", "test-3"],
+    "probabilite": 0.5,
+    "titre": "Imprévu (test)",
+    "recit": "Un imprévu de test vient perturber ce tour. Chiffres arbitraires, sert uniquement à vérifier le tirage d'aléas — y compris le fait qu'il peut frapper plus durement un choix jugé « prudent ».",
+    "modificateurs": { "tresorerie": -20, "capital": -5, "temps": 0 },
+    "modificateurs_par_choix": {
+      "a": { "tresorerie": -40, "capital": -10, "temps": -5 }
+    }
+  },
+  {
+    "id": "test-alea-002",
+    "filiere": "test",
+    "moments": ["test-1", "test-2", "test-3"],
+    "probabilite": 0.3,
+    "titre": "Coup de pouce (test)",
+    "recit": "Un coup de pouce de test. Chiffres arbitraires, aucun rapport avec un vrai aléa météo, sanitaire ou de marché.",
+    "modificateurs": { "tresorerie": 15, "capital": 5, "temps": 5 },
+    "modificateurs_par_choix": {}
+  }
+]

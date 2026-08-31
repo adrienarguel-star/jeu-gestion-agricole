@@ -263,3 +263,16 @@ Volontairement hors scope de ce lot, conformément au découpage du §7 : pas de
 Testé de bout en bout avec Playwright (headless Chromium) : campagne complète sur 3 tours (dont un à 3 choix), jauges qui évoluent et se bornent correctement, rejouabilité, et fonctionnement hors-ligne confirmé après mise à jour du service worker (`CACHE_NAME` passé en `v2` pour invalider l'ancien cache du Lot 0).
 
 *Fini quand* : on peut jouer une campagne de test entière de bout en bout — validé.
+
+### Lot 2 — fait
+
+Chargement des JSON (`ui/app.js`), validation lisible (`moteur/validation.js` — messages du type « il manque le texte du choix b dans le scénario X », testé en corrompant volontairement un fichier puis en vérifiant l'écran d'erreur), tirage d'aléas (`moteur/aleas.js`), et bilan de fin de campagne (`moteur/bilan.js` + `ui/ecran-bilan.js`).
+
+Changements de structure par rapport au Lot 1 :
+- La filière (`donnees/filieres/test.json`) ne référence plus des fichiers de scénario précis, mais une liste ordonnée de **moments**. À chaque tour, le jeu tire un scénario au hasard parmi ceux du corpus qui correspondent au moment (« un scénario tiré du corpus », §5) — testé avec 2 scénarios candidats sur le moment `test-1`.
+- Les aléas (`donnees/aleas/test.json`) sont tirés **après** le choix du joueur, jamais avant — conforme à l'ordre du §5, et ça évite que le joueur puisse « jouer avec » l'aléa. `modificateurs_par_choix` permet à un aléa de frapper plus durement un choix précis ; le scénario de test le démontre volontairement sur le choix perçu comme prudent, en écho à « une bonne décision peut mal finir » (§1) — même si les chiffres restent factices.
+- Le bilan affiche les jauges initiales → finales, une synthèse narrative, et l'historique des tours. La synthèse est calculée en proportion des bornes de chaque jauge (pas de seuil agricole inventé) : c'est un choix pour rester valable telle quelle une fois les vraies bornes ovin lait fournies par Adrien.
+
+**Limite assumée sur le critère « ajouter un scénario dans un dossier suffit »** : sans serveur ni étape de build, une page statique ne peut pas lister le contenu d'un dossier. Chaque filière a donc un `donnees/scenarios/<filiere>/index.json` qui énumère les fichiers du corpus. Ajouter un scénario, c'est donc déposer le fichier **et** ajouter son nom dans cet index — jamais toucher au code. Testé concrètement : ajout de `test-005.json` (moment `test-2`) + une ligne dans `index.json`, sans redémarrer ni modifier quoi que ce soit d'autre, et il apparaît dans le tirage dès la partie suivante.
+
+Testé en Playwright (headless) : plusieurs campagnes de suite pour vérifier le tirage aléatoire du corpus et des aléas, bilan affiché à chaque fin de campagne, ajout de contenu à chaud vérifié, gestion d'erreur de données vérifiée, et fonctionnement hors-ligne toujours confirmé après mise à jour du service worker (`CACHE_NAME` passé en `v3`).

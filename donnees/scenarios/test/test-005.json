@@ -1,0 +1,15 @@
+{
+  "id": "test--test-2--002",
+  "filiere": "test",
+  "moment": "test-2",
+  "titre": "Scénario factice 5 (ajouté après coup pour tester la découverte automatique)",
+  "contexte": "Ce scénario a été ajouté après coup, en modifiant uniquement des fichiers de données (jamais de code), pour vérifier le critère de fin du Lot 2.",
+  "choix": [
+    { "id": "a", "texte": "Choix A", "effets": { "tresorerie": 5, "capital": 5, "temps": -5 }, "consequence": "Test." },
+    { "id": "b", "texte": "Choix B", "effets": { "tresorerie": -5, "capital": -5, "temps": 5 }, "consequence": "Test." }
+  ],
+  "mot_de_l_agri": "Ajouté après coup, sans toucher au code.",
+  "auteur": { "prenom": "Test", "ferme": "Scénario factice", "region": "—" },
+  "date_ajout": "2026-08-31",
+  "vecu": false
+}

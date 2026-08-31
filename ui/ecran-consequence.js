@@ -1,19 +1,30 @@
 const NOMS_JAUGES = { tresorerie: 'Trésorerie', capital: 'Capital', temps: 'Temps' };
 
-export function afficherConsequence(conteneur, scenario, choix, jaugesAvant, jaugesApres, dernierTour, onContinuer) {
+export function afficherConsequence(conteneur, resultat, dernierTour, onContinuer) {
+  const scenario = resultat.scenario;
+  const choix = resultat.choix;
+  const alea = resultat.alea;
+
   conteneur.innerHTML =
     '<article class="consequence">' +
       '<h2>Conséquence</h2>' +
       '<p>' + echapper(choix.consequence) + '</p>' +
+      (alea
+        ? '<div class="alea-bloc"><strong>Aléa — ' + echapper(alea.titre) + '</strong><p></p></div>'
+        : '<p class="dim">Rien de particulier ce tour-ci.</p>') +
       '<ul class="deltas"></ul>' +
       (scenario.mot_de_l_agri ? '<blockquote class="mot-agri"><p></p><footer></footer></blockquote>' : '') +
       '<button class="continuer"></button>' +
     '</article>';
 
+  if (alea) {
+    conteneur.querySelector('.alea-bloc p').textContent = alea.recit;
+  }
+
   const listeDeltas = conteneur.querySelector('.deltas');
-  Object.keys(choix.effets).forEach(function (cle) {
-    const avant = jaugesAvant[cle] || 0;
-    const apres = jaugesApres[cle] || 0;
+  Object.keys(resultat.jaugesApres).forEach(function (cle) {
+    const avant = resultat.jaugesAvant[cle] || 0;
+    const apres = resultat.jaugesApres[cle] || 0;
     const delta = apres - avant;
     const li = document.createElement('li');
     li.textContent = (NOMS_JAUGES[cle] || cle) + ' : ' + (delta >= 0 ? '+' : '') + delta + ' (' + avant + ' → ' + apres + ')';
@@ -30,7 +41,7 @@ export function afficherConsequence(conteneur, scenario, choix, jaugesAvant, jau
   }
 
   const bouton = conteneur.querySelector('.continuer');
-  bouton.textContent = dernierTour ? 'Voir la fin de campagne' : 'Tour suivant';
+  bouton.textContent = dernierTour ? 'Voir le bilan de campagne' : 'Tour suivant';
   bouton.addEventListener('click', onContinuer);
 }
 

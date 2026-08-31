@@ -6,9 +6,5 @@
     "capital": { "min": 0, "max": 100 },
     "temps": { "min": 0, "max": 100 }
   },
-  "tours": [
-    { "moment": "test-1", "scenario": "donnees/scenarios/test/test-001.json" },
-    { "moment": "test-2", "scenario": "donnees/scenarios/test/test-002.json" },
-    { "moment": "test-3", "scenario": "donnees/scenarios/test/test-003.json" }
-  ]
+  "moments": ["test-1", "test-2", "test-3"]
 }

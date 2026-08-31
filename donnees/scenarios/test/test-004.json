@@ -1,0 +1,25 @@
+{
+  "id": "test--test-1--002",
+  "filiere": "test",
+  "moment": "test-1",
+  "titre": "Scénario factice 4 (variante du moment test-1)",
+  "contexte": "Deuxième scénario possible pour le moment \"test-1\", pour vérifier que le jeu tire bien un scénario au hasard dans le corpus quand plusieurs correspondent au même moment.",
+  "choix": [
+    {
+      "id": "a",
+      "texte": "Choix A — attendre",
+      "effets": { "tresorerie": -5, "capital": 5, "temps": 10 },
+      "consequence": "Vous avez attendu : peu d'effet, mais rien n'est abîmé."
+    },
+    {
+      "id": "b",
+      "texte": "Choix B — agir tout de suite",
+      "effets": { "tresorerie": 20, "capital": -10, "temps": -15 },
+      "consequence": "Vous avez agi sans attendre : gain rapide, mais ça coûte du capital et du temps."
+    }
+  ],
+  "mot_de_l_agri": "Encore un texte factice — sert à vérifier que le tirage dans le corpus fonctionne.",
+  "auteur": { "prenom": "Test", "ferme": "Scénario factice", "region": "—" },
+  "date_ajout": "2026-08-31",
+  "vecu": false
+}
