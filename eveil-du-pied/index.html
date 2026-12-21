@@ -100,7 +100,7 @@ header p{margin:6px 0 0;color:var(--mute);font-size:15px}
 .note{margin-top:18px;font-size:13px;color:var(--mute)}
 </style>
 <ol class="steps" id="list"></ol>
-<p class="note">D'après la masterclass « Performance humaine » de Lucas Bourguignon (pressions rythmées sous le pied, 1:21), celle de Valentin Dubarle (pied, mouvements croisés, gainage, respiration) et une vidéo de routine pour les pieds (Cha Cha, flexion-extension, inversion-éversion). Équilibre yeux fermés : près d'un mur ou d'une table. Une gêne ou une douleur : on arrête l'exercice.</p>
+<p class="note">D'après la masterclass « Performance humaine » de Lucas Bourguignon (pressions rythmées sous le pied, 1:21), celle de Valentin Dubarle (pied, mouvements croisés, gainage, respiration) et une vidéo de routine pour les pieds (Cha Cha, flexion-extension, inversion-éversion). Équilibre yeux fermés : près d'un mur ou d'une table. Une gêne ou une douleur : on arrête l'exercice. Version du 21/12/2026.</p>
 </div>
 
 <script>
@@ -228,7 +228,7 @@ $("voice").onclick=()=>{voiceOn=!voiceOn;if(!voiceOn)hush();
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&running)keepAwake(true)});
 $("voice").textContent="Voix : "+(voiceOn?"oui":"non");$("voice").setAttribute("aria-pressed",voiceOn);
 setProg(prog);
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
+if("serviceWorker" in navigator){let had=!!navigator.serviceWorker.controller,done=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!done){done=true;location.reload()}had=true});window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{})})}
 }
 </script>
 </body>
