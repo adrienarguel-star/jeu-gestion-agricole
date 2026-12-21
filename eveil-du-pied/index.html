@@ -100,15 +100,16 @@ header p{margin:6px 0 0;color:var(--mute);font-size:15px}
 .note{margin-top:18px;font-size:13px;color:var(--mute)}
 </style>
 <ol class="steps" id="list"></ol>
-<p class="note">D'après la masterclass « Performance humaine » de Lucas Bourguignon (pressions rythmées sous le pied, 1:21) et celle de Valentin Dubarle (pied, mouvements croisés, gainage, respiration). Équilibre yeux fermés : près d'un mur ou d'une table. Une gêne ou une douleur : on arrête l'exercice.</p>
+<p class="note">D'après la masterclass « Performance humaine » de Lucas Bourguignon (pressions rythmées sous le pied, 1:21), celle de Valentin Dubarle (pied, mouvements croisés, gainage, respiration) et une vidéo de routine pour les pieds (Cha Cha, flexion-extension, inversion-éversion). Équilibre yeux fermés : près d'un mur ou d'une table. Une gêne ou une douleur : on arrête l'exercice.</p>
 </div>
 
 <script>
 {
 const base=[
  {t:"Respiration",d:60,breath:true,how:"Assis ou debout. Inspire 4 secondes par le nez, expire lentement 8 secondes. Cinq respirations.",say:"Respiration. Inspire par le nez, expire lentement, deux fois plus longtemps."},
- {t:"Pressions, pied gauche",d:35,how:"Assis, prends le pied gauche dans tes mains. Pressions rythmées et appuyées sur toute la plante : talon, voûte, avant-pied, orteils.",say:"Pied gauche. Pressions rythmées et appuyées, sur toute la plante du pied."},
- {t:"Pressions, pied droit",d:35,how:"Même chose sur le pied droit, fort et en rythme.",say:"Pied droit. Même chose, fort et en rythme."},
+ {t:"Cha Cha pieds",d:45,how:"Assis, plantes des pieds l'une contre l'autre. Englobe les deux pieds dans tes mains, le plus largement possible, et serre au rythme du cha-cha-cha : un-deux, un-deux-trois.",say:"Cha cha pieds. Les deux pieds dans les mains. Serre en rythme : un, deux. Un, deux, trois."},
+ {t:"Flexion-extension",d:40,how:"Assis, jambes allongées, pieds légèrement décollés du sol (un coussin sous les mollets si besoin). Pointe les pieds, puis ramène-les vers toi. Rythme et amplitude confortables.",say:"Flexion, extension. Assis, pieds décollés du sol. Pointe les pieds, puis ramène-les vers toi."},
+ {t:"Inversion-éversion",d:40,how:"Même position. Tourne les plantes des pieds vers l'intérieur, puis vers l'extérieur. Rythme et amplitude confortables.",say:"Inversion, éversion. Tourne les plantes des pieds vers l'intérieur, puis vers l'extérieur."},
  {t:"Orteils",d:40,how:"Debout. Écarte les orteils le plus possible, puis agrippe le sol. Une dizaine de fois, lentement.",say:"Debout. Écarte les orteils, puis agrippe le sol. Lentement."},
  {t:"Équilibre gauche, yeux ouverts",d:20,how:"Sur le pied gauche, près d'un mur. Sens tout le pied au sol.",say:"Sur le pied gauche, yeux ouverts."},
  {t:"Équilibre gauche, yeux fermés",d:20,how:"Même position, ferme les yeux. Une main près du mur si besoin.",say:"Ferme les yeux."},
@@ -136,7 +137,7 @@ let voiceOn=true;
 try{const v=localStorage.getItem("eveil-voice");if(v==="0")voiceOn=false;const p=localStorage.getItem("eveil-prog");if(P[p])prog=p}catch(e){}
 
 const ring=$("ring"),C=2*Math.PI*90;ring.style.strokeDasharray=C;
-const CLIPS={"Respiration. Inspire par le nez, expire lentement, deux fois plus longtemps.": "v00.mp3", "Pied gauche. Pressions rythmées et appuyées, sur toute la plante du pied.": "v01.mp3", "Pied droit. Même chose, fort et en rythme.": "v02.mp3", "Debout. Écarte les orteils, puis agrippe le sol. Lentement.": "v03.mp3", "Sur le pied gauche, yeux ouverts.": "v04.mp3", "Ferme les yeux.": "v05.mp3", "Sur le pied droit, yeux ouverts.": "v06.mp3", "Marche croisée. Genou gauche, main droite. Puis l'inverse. En rythme.": "v07.mp3", "Quatre pattes. Avance, puis recule. Bras et jambe opposés ensemble.": "v08.mp3", "Planche. Corps droit, respire calmement.": "v09.mp3", "Repos.": "v10.mp3", "Deuxième planche.": "v11.mp3", "Allonge-toi. Inspire, et expire lentement.": "v12.mp3", "Inspire": "v13.mp3", "Expire": "v14.mp3", "On reprend": "v15.mp3", "C'est fini. Bonne sortie !": "v16.mp3"};
+const CLIPS={"Respiration. Inspire par le nez, expire lentement, deux fois plus longtemps.": "v00.mp3", "Debout. Écarte les orteils, puis agrippe le sol. Lentement.": "v03.mp3", "Sur le pied gauche, yeux ouverts.": "v04.mp3", "Ferme les yeux.": "v05.mp3", "Sur le pied droit, yeux ouverts.": "v06.mp3", "Marche croisée. Genou gauche, main droite. Puis l'inverse. En rythme.": "v07.mp3", "Quatre pattes. Avance, puis recule. Bras et jambe opposés ensemble.": "v08.mp3", "Planche. Corps droit, respire calmement.": "v09.mp3", "Repos.": "v10.mp3", "Deuxième planche.": "v11.mp3", "Allonge-toi. Inspire, et expire lentement.": "v12.mp3", "Inspire": "v13.mp3", "Expire": "v14.mp3", "On reprend": "v15.mp3", "C'est fini. Bonne sortie !": "v16.mp3", "Cha cha pieds. Les deux pieds dans les mains. Serre en rythme : un, deux. Un, deux, trois.": "v17.mp3", "Flexion, extension. Assis, pieds décollés du sol. Pointe les pieds, puis ramène-les vers toi.": "v18.mp3", "Inversion, éversion. Tourne les plantes des pieds vers l'intérieur, puis vers l'extérieur.": "v19.mp3"};
 const buf={};let cur=null,loading=null;
 async function loadClips(){
   if(loading)return loading;
