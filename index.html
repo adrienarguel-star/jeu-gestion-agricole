@@ -1,43 +1,15 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Jeu de gestion agricole</title>
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#14171A">
-<link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Gestion agri">
-<link rel="stylesheet" href="./ui/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Éveil du pied</title>
+<link rel="icon" href="eveil/icon-192.png">
+<meta http-equiv="refresh" content="1; url=eveil/">
+<style>body{font:18px/1.5 system-ui,sans-serif;background:#f2efe8;color:#17181a;margin:0;padding:32px 20px;text-align:center}a{color:#d9480f;font-weight:700}</style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>Jeu de gestion agricole</h1>
-      <p>Lot 2 — données, aléas et bilan, avec des scénarios factices. <a href="./editeur/index.html">Éditeur de scénarios →</a></p>
-    </header>
-    <div class="jauges" id="jauges"></div>
-    <main class="panel" id="ecran"></main>
-    <p class="status" id="etat-reseau"></p>
-  </div>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js');
-      });
-    }
-    function majEtatReseau() {
-      var el = document.getElementById('etat-reseau');
-      el.textContent = navigator.onLine ? 'En ligne' : 'Hors ligne — la page reste utilisable.';
-    }
-    window.addEventListener('online', majEtatReseau);
-    window.addEventListener('offline', majEtatReseau);
-    majEtatReseau();
-  </script>
-  <script type="module" src="./ui/app.js"></script>
+<p><a href="eveil/">Ouvrir Éveil du pied</a></p>
+<script>location.replace("eveil/")</script>
 </body>
 </html>
